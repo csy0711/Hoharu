@@ -123,16 +123,16 @@ function form(type,r){
   grow:()=>num('weight','몸무게(kg)',r.weight,0.01)+num('height','키(cm)',r.height,0.1)+num('head','머리둘레(cm)',r.head,0.1),
   bath:()=>'',memo:()=>''}[type]();
  const timer=!old&&(type==='sleep'||type==='breast')?`<button type="button" class="ghost" id="start" style="width:100%;margin-top:10px">⏱ 지금부터 타이머 시작</button>`:'';
- open(`<h2>${T[type][0]} ${T[type][1]}</h2>${timer}${f}<label for="f-t">${type==='sleep'?'잠든 시각':'시각'}</label><input id="f-t" name="t" type="datetime-local" value="${local(r.t)}" required>${text('memo','메모',r.memo)}`,!!old);
+ openSheet(`<h2>${T[type][0]} ${T[type][1]}</h2>${timer}${f}<label for="f-t">${type==='sleep'?'잠든 시각':'시각'}</label><input id="f-t" name="t" type="datetime-local" value="${local(r.t)}" required>${text('memo','메모',r.memo)}`,!!old);
  const d=$('#dlg'),picked=()=>Object.fromEntries([...d.querySelectorAll('[data-n]')].map(g=>[g.dataset.n,g.querySelector('[aria-pressed=true]')?.textContent||'']));
  if(timer)$('#start').onclick=()=>{write('meta/timers',{[type]:{start:Date.now(),side:picked().side||''}});d.close()};
  d.querySelector('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),t=new Date(v.t).getTime(),base={side:'',min:'',ml:'',name:'',color:'',form:'',temp:'',weight:'',height:'',head:''};
   const n={...base,...v,...picked(),id:old?.id||uid(),type,t};
   if(old&&key(old.t)!==key(t))write('days/'+key(old.t),{[old.id]:null});put(n);day=key(t);d.close();render()};
  if(old)$('#del').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 삭제';return}write('days/'+key(old.t),{[old.id]:null});d.close()}}
-function open(body,del){const d=$('#dlg');d.innerHTML=`<form>${body}<div class="row" style="margin-top:16px">${del?'<button type="button" class="ghost" id="del">삭제</button>':''}<button type="button" class="ghost" id="close">닫기</button><button class="main" ${ready?'':'disabled'}>${ready?'저장':'불러오는 중'}</button></div></form>`;d.showModal();$('#close').onclick=()=>d.close()}
+function openSheet(body,del){const d=$('#dlg');d.innerHTML=`<form>${body}<div class="row" style="margin-top:16px">${del?'<button type="button" class="ghost" id="del">삭제</button>':''}<button type="button" class="ghost" id="close">닫기</button><button class="main" ${ready?'':'disabled'}>${ready?'저장':'불러오는 중'}</button></div></form>`;d.showModal();$('#close').onclick=()=>d.close()}
 $('#dlg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ml)$('#f-ml').value=b.dataset.ml;const g=b.closest('[data-n]');if(g)g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b&&x.getAttribute('aria-pressed')!=='true'))};
-$('#edit').onclick=()=>{const b=meta.baby||{};open(`<h2>아기 정보</h2>${text('name','이름·태명',b.name)}<label for="f-birth">생일(또는 예정일)</label><input id="f-birth" name="birth" type="date" value="${esc(b.birth)}">`);$('#dlg form').onsubmit=e=>{e.preventDefault();write('meta/baby',Object.fromEntries(new FormData(e.target)));$('#dlg').close()}};
+$('#edit').onclick=()=>{const b=meta.baby||{};openSheet(`<h2>아기 정보</h2>${text('name','이름·태명',b.name)}<label for="f-birth">생일(또는 예정일)</label><input id="f-birth" name="birth" type="date" value="${esc(b.birth)}">`);$('#dlg form').onsubmit=e=>{e.preventDefault();write('meta/baby',Object.fromEntries(new FormData(e.target)));$('#dlg').close()}};
 document.body.addEventListener('click',e=>{const b=e.target.closest('main button,nav button');if(!b)return;const s=b.dataset;
  if(s.tab){tab=s.tab;render()}else if(s.add){if(!ready)return;form(s.add)}
  else if(s.id&&!viewer){const r=all().find(r=>r.id===s.id);if(r&&ready)form(r.type,r)}
