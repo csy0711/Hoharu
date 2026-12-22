@@ -1,7 +1,8 @@
-// Firebase 화면에 나온 값으로 아래 전체를 바꿔 붙여넣으세요
 const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyCNqgOuw-Kip3DCyhuh_dFeVFJxKzMreBk",
+  authDomain: "ho-haru.firebaseapp.com",
+  projectId: "ho-haru",
+  storageBucket: "ho-haru.firebasestorage.app",
+  messagingSenderId: "461913238188",
+  appId: "1:461913238188:web:93749ca6375167b97f8d09"
 };
